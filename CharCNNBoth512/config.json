@@ -1,0 +1,52 @@
+{
+  "alphabet": {
+    "en": {
+      "lower": {
+        "alphabet": "abcdefghijklmnopqrstuvwxyz0123456789-,;.!?:'\"/\\|_@#$%^&*~`+-=<>()[]{}",
+        "number_of_characters": 69
+      },
+      "both": {
+        "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-,;.!?:'\"/\\|_@#$%^&*~`+-=<>()[]{}",
+        "number_of_characters": 95
+      }
+    },
+    "urls": {
+      "alphabet": "abcdefghijklmnopqrstuvwxyz0123456789-._~:/?#[]@!$&'()*+,;=%",
+      "number_of_characters": 59
+    }
+  },
+
+  "model_parameters": {
+    "small": {
+      "conv": [
+        [256, 7, 3],
+        [256, 7, 3],
+        [256, 3, -1],
+        [256, 3, -1],
+        [256, 3, -1],
+        [256, 3, 3]
+      ],
+      "fc": [1024, 1024]
+    }
+  },
+
+  "data": {
+    "text_column": "URL",
+    "label_column": "label",
+    "max_length": 512,
+    "num_of_classes": 2,
+    "encoding": "utf-8",
+    "chunksize": 50000,
+    "max_rows": null,
+    "preprocessing_steps": ["normalize_url"],
+    "alphabet_profile": "en.both"
+  },
+
+  "training": {
+    "batch_size": 128,
+    "learning_rate": 0.01,
+    "epochs": 10,
+    "optimizer": "sgd"
+  }
+}
+
